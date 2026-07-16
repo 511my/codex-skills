@@ -1,6 +1,6 @@
 ---
 name: audio-to-meeting-minutes
-description: Convert local Chinese meeting recordings from iPhone, Android, HarmonyOS, recording pens, and chat applications into a decision-ready Simplified-Chinese meeting-minutes document with action items and focused technical analysis when requested. Use when a user asks to turn any common audio recording or voice-note export into meeting minutes, summarize a Chinese meeting, or analyze a topic such as OTA, architecture, delivery, or responsibility boundaries from a recording.
+description: Convert local Chinese meeting recordings from iPhone, Android, HarmonyOS, recording pens, and chat applications into a clear, concise, and actionable Simplified-Chinese meeting-minutes document. Use when a user asks to turn any common audio recording or voice-note export into meeting minutes, summarize a Chinese meeting, extract decisions, or list actions and owners.
 ---
 
 # Audio to Meeting Minutes
@@ -9,7 +9,7 @@ description: Convert local Chinese meeting recordings from iPhone, Android, Harm
 
 Create an output folder beside the requested destination or use `转写结果/` in the current workspace. Preserve the source audio. Produce only:
 
-1. `<name>_会议纪要.md` — decisions, discussion, action items, acceptance conditions, and requested focused analysis.
+1. `<name>_会议纪要.md` — meeting purpose, decisions, concise discussion summary, action items, owners, and deadlines when stated.
 
 Use the source basename for `<name>`. Never overwrite the source recording.
 
@@ -44,23 +44,13 @@ Use this structure unless the user requests another format:
 
 Separate confirmed conclusions from proposed ideas, unresolved questions, and commitments. Do not invent owners or dates: use “供应方 / 项目方 / 双方 / 待确认” only when the speaker identity is clear enough.
 
-## Focused Technical Analysis
+## Clarity Rules
 
-For a request such as “着重分析 OTA 升级怎么做”, produce an evidence-based explanation with these sections:
-
-1. **Observed architecture** — a small text flow showing components and data/artifact direction.
-2. **Confirmed responsibilities** — distinguish who owns source code/model, who builds the pipeline, where it runs, and who triggers releases.
-3. **Current readiness** — distinguish implemented, awaiting interfaces/docs, planned, and unverified.
-4. **Gaps and risks** — mention only gaps not evidenced in the recording; do not claim a control exists because it was discussed.
-5. **Release acceptance checklist** — include version compatibility, signing/integrity, device authentication, staged rollout, device-side status, retry, rollback, test evidence, and release notice when applicable.
-
-For example, distinguish these statements precisely:
-
-- “They build the CI/packaging program” is different from “they own the business/model code.”
-- “The program runs on the project’s private server” is different from “the supplier hosts the OTA service.”
-- “A single-device trial was discussed” is not proof that gray release or rollback already exists.
-
-If ASR makes the architecture ambiguous, label the interpretation as an inference and ask for the original technical document or confirmation before treating it as a final commitment.
+- Summarize discussion by outcome, not speaking order or filler words.
+- Put confirmed decisions first; keep unresolved questions separate.
+- Convert commitments into action items with owner, deadline, and acceptance condition only when each is stated or clearly attributable.
+- Use short bullets and tables. Collapse repeated discussion into one precise point.
+- Preserve uncertainty: mark unclear names, numbers, dates, and responsibilities as “待确认”; never invent them.
 
 ## Privacy and Quality
 
