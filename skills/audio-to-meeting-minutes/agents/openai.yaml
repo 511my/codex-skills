@@ -1,0 +1,4 @@
+interface:
+  display_name: "音频转会议纪要"
+  short_description: "将中文录音整理成简体会议纪要、行动项与专项技术分析"
+  default_prompt: "Use $audio-to-meeting-minutes to turn this Chinese recording into meeting minutes."
