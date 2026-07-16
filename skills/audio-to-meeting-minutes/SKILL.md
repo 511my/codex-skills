@@ -1,6 +1,6 @@
 ---
 name: audio-to-meeting-minutes
-description: Convert local Chinese meeting recordings such as iPhone .m4a files into a decision-ready Simplified-Chinese meeting-minutes document with action items and focused technical analysis when requested. Use when a user asks to turn an audio note into meeting minutes, summarize a Chinese meeting, or analyze a topic such as OTA, architecture, delivery, or responsibility boundaries from a recording.
+description: Convert local Chinese meeting recordings from iPhone, Android, HarmonyOS, recording pens, and chat applications into a decision-ready Simplified-Chinese meeting-minutes document with action items and focused technical analysis when requested. Use when a user asks to turn any common audio recording or voice-note export into meeting minutes, summarize a Chinese meeting, or analyze a topic such as OTA, architecture, delivery, or responsibility boundaries from a recording.
 ---
 
 # Audio to Meeting Minutes
@@ -15,13 +15,16 @@ Use the source basename for `<name>`. Never overwrite the source recording.
 
 ## Workflow
 
-1. Inspect audio metadata and duration with `afinfo`; report the duration before extended processing.
-2. Check local transcription prerequisites. Prefer a local engine such as `whisper-cli`/whisper.cpp. If the engine cannot read the source container, decode a working copy with `ffmpeg` to 16 kHz mono WAV, leaving the original untouched.
-3. Transcribe with Chinese language selection where supported. Hold the raw machine transcript only as a temporary working artifact; do not save or deliver it unless the user explicitly requests it.
-4. Convert Traditional Chinese output to Simplified Chinese with OpenCC (`t2s.json`) when available. Do not silently rewrite uncertain proper nouns, product names, numbers, or technical terms.
-5. Read the entire transcript in manageable sections before drafting a summary. Treat obvious ASR noise as uncertain, not as a fact.
-6. Write the meeting minutes in Simplified Chinese. State that it was machine-transcribed and flag ambiguous names, dates, versions, and technical labels.
-7. Delete temporary transcript and WAV artifacts after the meeting-minutes file has been verified, unless the user asks to retain them. Verify the requested output exists and is non-empty. Return its clickable local-file link and a concise quality caveat.
+1. Inspect format, codecs, streams, and duration with `ffprobe` first; use `afinfo` only as an optional macOS supplement. Report the detected format and duration before extended processing.
+2. Accept common audio containers and codecs emitted by iPhone, Android, HarmonyOS, recording pens, and chat applications, including `.m4a`, `.aac`, `.mp3`, `.wav`, `.amr`, `.3gp`, `.ogg`, `.opus`, `.flac`, `.wma`, and audio tracks extracted from common video containers. Do not rely on the filename extension alone.
+3. Use FFmpeg to decode every accepted source into a 16 kHz mono WAV working copy before transcription. This normalizes device-specific containers and avoids assuming that the transcription engine can read the original file directly. Leave the original untouched.
+4. Transcribe with Chinese language selection where supported. Hold the raw machine transcript only as a temporary working artifact; do not save or deliver it unless the user explicitly requests it.
+5. Convert Traditional Chinese output to Simplified Chinese with OpenCC (`t2s.json`) when available. Do not silently rewrite uncertain proper nouns, product names, numbers, or technical terms.
+6. Read the entire transcript in manageable sections before drafting a summary. Treat obvious ASR noise as uncertain, not as a fact.
+7. Write the meeting minutes in Simplified Chinese. State that it was machine-transcribed and flag ambiguous names, dates, versions, and technical labels.
+8. Delete temporary transcript and WAV artifacts after the meeting-minutes file has been verified, unless the user asks to retain them. Verify the requested output exists and is non-empty. Return its clickable local-file link and a concise quality caveat.
+
+If FFmpeg cannot decode a file, report the exact probe/decode error and request a lossless export or a conversion to WAV/M4A/MP3. Do not claim support for proprietary encrypted, DRM-protected, corrupted, or zero-length recordings.
 
 ## Meeting-Minutes Structure
 
